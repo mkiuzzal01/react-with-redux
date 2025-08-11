@@ -45,4 +45,42 @@ const initialState: InitialState = {
   filter: "ALL",
 };
 
+const taskSlice = createSlice({
+  name: "task",
+  initialState,
+  reducers: {
+    addTask: (state, action: PayloadAction<ITask>) => {
+      const taskData = createTask(action.payload);
+      state.tasks.push(taskData);
+    },
+    toggleCompleteState: (state, action: PayloadAction<string>) => {
+      state.tasks.forEach((task) =>
+        task.id === action.payload
+          ? (task.isCompleted = !task.isCompleted)
+          : task
+      );
+    },
 
+    updateFilter: (
+      state,
+      action: PayloadAction<"ALL" | "Heigh" | "Medium" | "Low">
+    ) => {
+      state.filter = action.payload;
+    },
+    deleteTask: (state, action: PayloadAction<string>) => {
+      state.tasks = state.tasks.filter((item) => item.id !== action.payload);
+    },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(deleteUser, (state, action) => {
+      state.tasks.forEach((task) =>
+        task.assignedUser && task.assignedUser === action.payload
+          ? (task.assignedUser = null)
+          : task.assignedUser
+      );
+    });
+  },
+});
+
+
+export default null as any;
