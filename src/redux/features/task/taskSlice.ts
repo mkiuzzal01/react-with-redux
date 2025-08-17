@@ -82,5 +82,24 @@ const taskSlice = createSlice({
   },
 });
 
+export const selectTask = (state: RootState) => {
+  const filter = state.todo.filter;
+  console.log(filter);
+  if (filter === "Low") {
+    return state.todo.tasks.filter((item) => item.priority === "Low");
+  } else if (filter === "Medium") {
+    return state.todo.tasks.filter((item) => item.priority === "Medium");
+  } else if (filter === "Heigh") {
+    return state.todo.tasks.filter((item) => item.priority === "Heigh");
+  } else {
+    return state.todo.tasks;
+  }
+};
 
-export default null as any;
+export const selectFilter = (state: RootState) => {
+  return state.todo.filter;
+};
+
+export const { addTask, toggleCompleteState, updateFilter, deleteTask } =
+  taskSlice.actions;
+export default taskSlice.reducer;
