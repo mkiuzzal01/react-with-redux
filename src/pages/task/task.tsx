@@ -27,8 +27,41 @@ const Task = () => {
 
         <div className="flex gap-3 items-center">
           <Tabs defaultValue="ALL" className="w-full">
+            <TabsList>
+              <TabsTrigger
+                onClick={() => dispatch(updateFilter("ALL"))}
+                value="ALL"
+              >
+                ALL
+              </TabsTrigger>
+              <TabsTrigger
+                onClick={() => dispatch(updateFilter("Medium"))}
+                value="Low"
+              >
+                Medium
+              </TabsTrigger>
+              <TabsTrigger
+                onClick={() => dispatch(updateFilter("Low"))}
+                value="Low"
+              >
+                Low
+              </TabsTrigger>
+              <TabsTrigger
+                onClick={() => dispatch(updateFilter("Heigh"))}
+                value="Heigh"
+              >
+                Heigh
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+          <AddTaskModal
+            users={users}
+            onSubmit={onSubmit}
+          />
+        </div>
 
-  return null;
+    </div>
+  );
 };
 
 export default Task;
