@@ -59,7 +59,12 @@ const Task = () => {
             onSubmit={onSubmit}
           />
         </div>
-
+      </div>
+      <div className="grid gap-4 grid-cols-4">
+        {tasks.map((task, idx) => (
+          <TaskCard task={task} key={idx} />
+        ))}
+      </div>
     </div>
   );
 };
